@@ -59,14 +59,16 @@ BharatShield AI is a lightweight, mobile-friendly **Streamlit** web app that hel
 ```text
 BharatShield-AI/
 ├── .streamlit/
-│   └── config.toml         # Dark-blue / white theme configuration
+│   └── config.toml         # Dark-blue / white theme & headless server config
 ├── tests/
 │   └── test_detector.py    # Unit tests for message & URL analysis
 ├── .gitignore
+├── .python-version         # Python runtime hint for hosting platforms
 ├── app.py                  # Streamlit UI dashboard
 ├── detector.py             # Explainable rule-based scoring engine
-├── translations.py         # English & Hindi UI copy, explanations & samples
+├── render.yaml             # Render Blueprint (Web Service) configuration
 ├── requirements.txt        # Minimal Python dependencies
+├── translations.py         # English & Hindi UI copy, explanations & samples
 └── README.md               # Documentation & deployment guide
 ```
 
@@ -109,7 +111,43 @@ python -m pytest -v
 
 ---
 
-## ☁️ Deployment (Streamlit Community Cloud)
+## ☁️ Deployment
+
+### Option A: Render (Web Service — Recommended Blueprint)
+
+This repository includes [render.yaml](render.yaml) configured for Render's **free** Python Web Service tier — no paid services, secrets, or API keys required.
+
+1. Push this repository to GitHub (on branch `main`).
+2. Sign in to [dashboard.render.com](https://dashboard.render.com/).
+3. Click **New +** → **Blueprint**, connect your GitHub account, and select your `BharatShield-AI` repository.
+4. Render automatically detects `render.yaml` and configures:
+   - **Runtime:** Python (`PYTHON_VERSION=3.13.1`, also pinned via `.python-version`)
+   - **Plan:** Free
+   - **Build Command:** `pip install --upgrade pip && pip install -r requirements.txt`
+   - **Start Command:** `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
+   - **Health Check Path:** `/_stcore/health`
+   - **Environment Variables:** `STREAMLIT_SERVER_HEADLESS=true`, `STREAMLIT_BROWSER_GATHER_USAGE_STATS=false`
+5. Click **Apply** and wait for the build to finish. Your live URL will be `https://bharatshield-ai.onrender.com` (or the name Render assigns).
+
+> **Note on Render Free Tier:** Free Web Services sleep after inactivity and may take ~30–60 seconds to wake up on the first request.
+
+### Manual Render Web Service Setup (Alternative)
+
+If you prefer not to use a Blueprint:
+
+1. In [dashboard.render.com](https://dashboard.render.com/), click **New +** → **Web Service** and select your `BharatShield-AI` GitHub repo.
+2. Fill in the settings:
+   - **Environment / Runtime:** `Python`
+   - **Branch:** `main`
+   - **Build Command:** `pip install --upgrade pip && pip install -r requirements.txt`
+   - **Start Command:** `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
+   - **Instance Type:** `Free`
+3. Under **Advanced**, set:
+   - **Health Check Path:** `/_stcore/health`
+   - **Environment Variables:** `PYTHON_VERSION=3.13.1`, `STREAMLIT_SERVER_HEADLESS=true`, `STREAMLIT_BROWSER_GATHER_USAGE_STATS=false`
+4. Click **Create Web Service**.
+
+### Option B: Streamlit Community Cloud
 
 1. Push this repository to GitHub (public or private).
 2. Go to [share.streamlit.io](https://share.streamlit.io/) and sign in with GitHub.
