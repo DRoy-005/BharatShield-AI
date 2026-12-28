@@ -44,6 +44,9 @@ MESSAGE_RULES: Dict[str, Dict] = {
         "weight": 35,
         "is_primary": True,
         "patterns": [
+            r"otp\s+(?:bhejo|bhej\s+do|batao|share\s+karo|send\s+karo)",
+            r"(?:code|otp)\s+(?:bata\s+do|bhej\s+do)",
+
             r"\botp\b",
             r"one[\s-]?time[\s-]?password",
             r"verification\s+code",
@@ -61,6 +64,9 @@ MESSAGE_RULES: Dict[str, Dict] = {
         "weight": 38,
         "is_primary": True,
         "patterns": [
+            r"upi\s+pin\s+(?:batao|bhejo|daalo|dalo|share\s+karo)",
+            r"pin\s+(?:batao|bhejo|share\s+karo)\s+(?:to\s+)?(?:receive|payment)",
+
             r"\bupi\s*pin\b",
             r"\bm[\s-]?pin\b",
             r"\batm\s*pin\b",
@@ -83,6 +89,9 @@ MESSAGE_RULES: Dict[str, Dict] = {
         "weight": 26,
         "is_primary": True,
         "patterns": [
+            r"paise\s+(?:bhejo|bhej\s+do|transfer\s+karo)",
+            r"abhi\s+(?:payment|paisa|paise)\s+(?:karo|bhejo)",
+
             r"pay\s+(?:now|immediately|urgently|today)",
             r"transfer\s+(?:now|immediately|money|rs\.?|inr|₹)",
             r"send\s+(?:rs\.?|inr|₹)\s*\d+",
@@ -104,6 +113,9 @@ MESSAGE_RULES: Dict[str, Dict] = {
         "weight": 30,
         "is_primary": True,
         "patterns": [
+            r"kyc\s+(?:update|complete|verify)\s+kar(?:o|na)",
+            r"(?:pan|aadhaar|aadhar)\s+(?:update|link)\s+kar(?:o|na)",
+
             r"\bkyc\b",
             r"\bre[\s-]?kyc\b",
             r"update\s+(?:your\s+)?(?:pan|aadhaar|aadhar|kyc)",
@@ -120,6 +132,9 @@ MESSAGE_RULES: Dict[str, Dict] = {
         "weight": 28,
         "is_primary": True,
         "patterns": [
+            r"account\s+(?:band|block)\s+ho\s+(?:jayega|jaayega|gaya)",
+            r"account\s+band\s+kar\s+diya\s+jayega",
+
             r"account\s+(?:has\s+been\s+|will\s+be\s+|is\s+)?(?:blocked|suspended|deactivated|frozen|closed|locked|restricted|hold|on\s+hold)",
             r"sim\s+(?:card\s+)?(?:will\s+be\s+)?(?:blocked|deactivated|disconnected|suspended)",
             r"card\s+(?:has\s+been\s+|will\s+be\s+)?(?:blocked|suspended|deactivated|expired)",
@@ -155,6 +170,8 @@ MESSAGE_RULES: Dict[str, Dict] = {
         "weight": 25,
         "is_primary": True,
         "patterns": [
+            r"ghar\s+baithe\s+(?:roz|daily)\s+(?:\d+\s*)?(?:rs|rupees|rupaye)?\s*(?:kamai|kamao|income)",
+
             r"work\s+from\s+home",
             r"part[\s-]?time\s+job",
             r"daily\s+(?:income|earning|payout|salary|wage)",
@@ -174,6 +191,9 @@ MESSAGE_RULES: Dict[str, Dict] = {
         "weight": 28,
         "is_primary": True,
         "patterns": [
+            r"parcel\s+(?:customs|airport|warehouse)\s+(?:mein|me)\s+(?:atka|rok|ruka)",
+            r"parcel\s+(?:release|clear)\s+karne\s+ke\s+liye\s+(?:fee|payment)",
+
             r"\bcourier\b",
             r"\bparcel\b",
             r"\bcustoms\b",
@@ -198,6 +218,9 @@ MESSAGE_RULES: Dict[str, Dict] = {
         "weight": 32,
         "is_primary": True,
         "patterns": [
+            r"bijli\s+(?:aaj|kal)\s+(?:kat|band)\s+(?:jayegi|jaayegi)",
+            r"bill\s+abhi\s+pay\s+karo\s+warna\s+bijli",
+
             r"electricity\s+(?:bill|supply|connection|power|office|officer)",
             r"(?:power|light|electricity)\s+(?:will\s+be\s+)?(?:disconnected|cut|stopped)",
             r"bill\s+(?:was\s+not|is\s+not|not|unpaid|pending)\s*(?:updated|paid)?",

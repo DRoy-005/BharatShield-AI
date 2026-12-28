@@ -1,3 +1,4 @@
+import pytest
 """Basic unit tests for BharatShield AI's transparent rule-based detector."""
 
 from detector import (
@@ -69,7 +70,7 @@ def test_all_ten_primary_categories_detected():
 
 
 def test_hindi_message_detection():
-    msg = "अंतिम चेतावनी: केवाईसी पूरा न होने पर खाता बंद हो जाएगा। अपना ओटीपी और यूपीआई पिन दर्ज करें।"
+    msg = "\u0905\u0902\u0924\u093f\u092e \u091a\u0947\u0924\u093e\u0935\u0928\u0940: \u0915\u0947\u0935\u093e\u0908\u0938\u0940 \u092a\u0942\u0930\u093e \u0928 \u0939\u094b\u0928\u0947 \u092a\u0930 \u0916\u093e\u0924\u093e \u092c\u0902\u0926 \u0939\u094b \u091c\u093e\u090f\u0917\u093e\u0964 \u0905\u092a\u0928\u093e \u0913\u091f\u0940\u092a\u0940 \u0914\u0930 \u092f\u0942\u092a\u0940\u0906\u0908 \u092a\u093f\u0928 \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902\u0964"
     res = analyze_message(msg)
     cats = {s.category for s in res.signals}
     assert res.risk_level == "High"
@@ -111,3 +112,28 @@ def test_official_portal_url_low_risk_not_guaranteed():
     assert res.risk_level == "Low"
     assert res.score == 0
     assert any(f.code == "official_gov_tld_note" for f in res.findings)
+
+@pytest.mark.parametrize(
+    ("message", "expected_category", "minimum_score"),
+    [
+        ("Aapka OTP bhejo warna account band ho jayega", "otp_request", 35),
+        ("Apna UPI PIN batao payment receive karne ke liye", "upi_pin_request", 38),
+        ("KYC update karo warna account block ho jayega", "fake_kyc", 30),
+        ("Ghar baithe roz 5000 rupaye kamao", "job_offer", 25),
+    ],
+)
+def test_hinglish_fraud_detection(message, expected_category, minimum_score):
+    result = analyze_message(message)
+    categories = [signal.category for signal in result.signals]
+
+    assert expected_category in categories
+    assert result.score >= minimum_score
+
+
+def test_benign_appointment_message_remains_low_risk():
+    result = analyze_message(
+        "Hi, your appointment is confirmed for tomorrow"
+    )
+
+    assert result.risk_level == "Low"
+    assert result.score == 0
